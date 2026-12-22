@@ -1,0 +1,80 @@
+[
+  {
+    "raw_city": "BLR",
+    "store_city": "Bengaluru",
+    "spelling_city": "Bengaluru",
+    "raw_rows": 11501
+  },
+  {
+    "raw_city": "Bangalore",
+    "store_city": "Bengaluru",
+    "spelling_city": "Bengaluru",
+    "raw_rows": 11578
+  },
+  {
+    "raw_city": "Bengaluru",
+    "store_city": "Bengaluru",
+    "spelling_city": "Bengaluru",
+    "raw_rows": 80300
+  },
+  {
+    "raw_city": "bengaluru ",
+    "store_city": "Bengaluru",
+    "spelling_city": "Bengaluru",
+    "raw_rows": 11624
+  },
+  {
+    "raw_city": "Gurgaon",
+    "store_city": "Gurugram",
+    "spelling_city": "Gurugram",
+    "raw_rows": 9228
+  },
+  {
+    "raw_city": "Gurugram",
+    "store_city": "Gurugram",
+    "spelling_city": "Gurugram",
+    "raw_rows": 42640
+  },
+  {
+    "raw_city": "gurugram",
+    "store_city": "Gurugram",
+    "spelling_city": "Gurugram",
+    "raw_rows": 9088
+  },
+  {
+    "raw_city": "Hyd",
+    "store_city": "Hyderabad",
+    "spelling_city": "Hyderabad",
+    "raw_rows": 9035
+  },
+  {
+    "raw_city": "Hyderabad",
+    "store_city": "Hyderabad",
+    "spelling_city": "Hyderabad",
+    "raw_rows": 42111
+  },
+  {
+    "raw_city": "hyderabad ",
+    "store_city": "Hyderabad",
+    "spelling_city": "Hyderabad",
+    "raw_rows": 9041
+  },
+  {
+    "raw_city": "Bombay",
+    "store_city": "Mumbai",
+    "spelling_city": "Mumbai",
+    "raw_rows": 15687
+  },
+  {
+    "raw_city": "Mumbai",
+    "store_city": "Mumbai",
+    "spelling_city": "Mumbai",
+    "raw_rows": 72839
+  },
+  {
+    "raw_city": "mumbai",
+    "store_city": "Mumbai",
+    "spelling_city": "Mumbai",
+    "raw_rows": 15577
+  }
+]

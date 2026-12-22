@@ -1,0 +1,42 @@
+[
+  {
+    "city": "Bengaluru",
+    "free_users": 7255,
+    "control_users": 7119,
+    "free_rate": 0.7359062715368712,
+    "control_rate": 0.6645596291613991,
+    "lift_pct": 10.735927860304063,
+    "ci95_low": 3.0240229482138004,
+    "ci95_high": 19.025110534135536
+  },
+  {
+    "city": "Gurugram",
+    "free_users": 3729,
+    "control_users": 3798,
+    "free_rate": 0.7653526414588362,
+    "control_rate": 0.6279620853080569,
+    "lift_pct": 21.878797998350528,
+    "ci95_low": 10.122250069635342,
+    "ci95_high": 34.89046393557695
+  },
+  {
+    "city": "Hyderabad",
+    "free_users": 3727,
+    "control_users": 3731,
+    "free_rate": 0.7123691977461766,
+    "control_rate": 0.644867327794157,
+    "lift_pct": 10.467559301370954,
+    "ci95_low": -0.2207045412003894,
+    "ci95_high": 22.30073986682686
+  },
+  {
+    "city": "Mumbai",
+    "free_users": 6387,
+    "control_users": 6254,
+    "free_rate": 0.7681227493345859,
+    "control_rate": 0.6503038055644388,
+    "lift_pct": 18.117523342476026,
+    "ci95_low": 9.416386731211613,
+    "ci95_high": 27.51060181537286
+  }
+]

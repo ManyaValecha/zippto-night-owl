@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zippto Night Owl | Launch dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#182638;font:15px system-ui,-apple-system,sans-serif}header{background:#101f32;color:white;padding:30px max(5vw,24px)}.eyebrow{font-size:11px;font-weight:750;letter-spacing:2px;text-transform:uppercase;color:#8fdacb}h1{font-size:clamp(30px,5vw,52px);letter-spacing:-2px;margin:8px 0}header p{color:#c4d0de;margin:0}main{max-width:1400px;margin:auto;padding:24px max(4vw,18px)}.filters,.panel,.card{background:white;border:1px solid #dbe2eb;border-radius:14px}.filters{display:flex;gap:14px;flex-wrap:wrap;align-items:end;padding:16px;margin-bottom:18px}label{display:grid;gap:5px;font-size:12px;font-weight:650;color:#506177}select,input,button{font:inherit;border:1px solid #c9d4df;border-radius:8px;background:white;color:#182638;padding:8px 12px}button{cursor:pointer;background:#e5f5f1;border-color:#a6d7cb}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{padding:17px;min-width:0}.card small{color:#526579;font-weight:600}.value{font-size:clamp(22px,3vw,36px);letter-spacing:-1.2px;font-weight:750;margin-top:8px}.muted{color:#617388;font-size:13px}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:16px}.panel{padding:20px;margin-top:16px}.grid .panel{margin:0}h2{font-size:19px;margin:0 0 4px;letter-spacing:-.5px}.legend{display:flex;gap:12px;font-size:12px;color:#526579;margin:10px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.plot svg{width:100%;display:block}.barrow{margin:16px 0}.barlabel{display:flex;justify-content:space-between;font-size:13px;font-weight:650}.track{height:9px;background:#edf1f5;border-radius:9px;margin-top:6px;overflow:hidden}.fill{height:100%;border-radius:9px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid #e4e9ef}th:first-child,td:first-child{text-align:left}th{color:#506177;font-size:12px}footer{padding:18px 0;color:#526579;font-size:12px}.negative{color:#b43d46}.positive{color:#087a68}@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.panel{padding:14px}}
+</style></head><body>
+<header><div class="eyebrow">Zippto / Business analytics</div><h1>Night Owl</h1><p>Launch performance · 28 Sep – 22 Nov 2026 · IST</p></header>
+<main>
+<section class="filters" aria-label="Dashboard filters">
+<label>City<select id="city"><option value="">All cities</option></select></label>
+<label>Period<select id="period"><option value="">Day + night</option><option value="night">Night</option><option value="day">Day</option></select></label>
+<label>From<input id="start" type="date" min="2026-09-28" max="2026-11-22" value="2026-09-28"></label>
+<label>Through<input id="end" type="date" min="2026-09-28" max="2026-11-22" value="2026-11-22"></label>
+<button id="reset">Reset filters</button></section>
+<section class="cards" id="cards"></section>
+<div class="grid"><section class="panel"><h2>Daily margin per order</h2><div class="muted">Weighted contribution after store costs</div>
+<div class="legend"><span><i class="dot" style="background:#087a68"></i>Day</span><span><i class="dot" style="background:#c3545c"></i>Night</span></div><div id="trend" class="plot"></div></section>
+<section class="panel"><h2>City margin</h2><div class="muted">Contribution per order in selected period</div><div id="bars"></div></section></div>
+<section class="panel"><h2>City performance</h2><div class="muted">Ranked by net GMV · INR</div><div style="overflow:auto"><table><thead><tr><th>City</th><th>Orders</th><th>Net GMV</th><th>CM / order</th><th>On-time</th><th>Refund rate</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="panel"><h2>Night cost sensitivity</h2>
+<div class="muted">Illustrative scenario for the selected city and dates. The period filter does not apply here.</div>
+<div class="filters" style="margin-top:14px">
+<label>Volume change (%) <input id="volume" type="range" min="-30" max="100" value="0" step="5"><span id="volumeLabel"></span></label>
+<label>Fixed cost reduction (%) <input id="saving" type="range" min="0" max="50" value="0" step="5"><span id="savingLabel"></span></label>
+<label>Extra retained revenue (INR/order) <input id="uplift" type="range" min="-20" max="50" value="0"><span id="upliftLabel"></span></label>
+</div><div id="scenario" class="value"></div><div class="muted">Assumes unchanged variable cost and order mix. Demand response is unknown.</div></section>
+<section class="panel"><h2>Experiment evidence</h2><div class="muted">Full launch cohort · all assigned users</div>
+<div class="cards" id="experimentCards" style="margin:14px 0"></div>
+<div id="experimentDetail"></div></section>
+<footer>Night is 00:00–03:59 IST. Revenue follows the cost sheet, using 22% of discounted GMV plus delivery fees. Night store costs cover all enabled store-nights. Refunds are attributed to the original order. Source: Zippto Night Owl v1.1.</footer>
+</main>
+<script>
+const data=__DATA__;
+const experiment=__EXPERIMENT__, effects=__EFFECTS__;
+const $=id=>document.getElementById(id), cities=[...new Set(data.map(d=>d.city))].sort();
+cities.forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;$('city').appendChild(o)});
+const fmt=(n,d=0)=>n.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const money=n=>'₹'+fmt(n,2), pct=n=>fmt(n,2)+'%';
+const sum=ds=>ds.reduce((a,d)=>{for(let k of ['orders','gmv','refunds','contribution','on_time','timed_orders'])a[k]+=d[k];return a},{orders:0,gmv:0,refunds:0,contribution:0,on_time:0,timed_orders:0});
+function render(){
+let ds=data.filter(d=>(!$('city').value||d.city===$('city').value)&&(!$('period').value||d.period===$('period').value)&&d.date>=$('start').value&&d.date<=$('end').value);
+let t=sum(ds), n=t.orders, ratio=(a,b)=>b?a/b:0;
+let vals=[['Delivered orders',fmt(n)],['Net GMV',money(t.gmv-t.refunds)],['CM / order',money(ratio(t.contribution,n))],['On-time',pct(100*ratio(t.on_time,t.timed_orders))]];
+$('cards').innerHTML=vals.map(([k,v],i)=>'<div class="card"><small>'+k+'</small><div class="value '+(i===2&&t.contribution<0?'negative':'')+'">'+v+'</div></div>').join('');
+let cs=cities.map(city=>({city,...sum(ds.filter(d=>d.city===city))})).filter(d=>d.orders).sort((a,b)=>(b.gmv-b.refunds)-(a.gmv-a.refunds));
+let max=Math.max(1,...cs.map(d=>Math.abs(d.contribution/d.orders)));
+$('bars').innerHTML=cs.map(d=>{let m=d.contribution/d.orders;return '<div class="barrow"><div class="barlabel"><span>'+d.city+'</span><span class="'+(m<0?'negative':'positive')+'">'+money(m)+'</span></div><div class="track"><div class="fill" style="width:'+100*Math.abs(m)/max+'%;background:'+(m<0?'#c3545c':'#087a68')+'"></div></div></div>'}).join('')||'No matching orders';
+$('rows').innerHTML=cs.map(d=>'<tr><td>'+d.city+'</td><td>'+fmt(d.orders)+'</td><td>'+money(d.gmv-d.refunds)+'</td><td>'+money(d.contribution/d.orders)+'</td><td>'+pct(100*ratio(d.on_time,d.timed_orders))+'</td><td>'+pct(100*ratio(d.refunds,d.gmv))+'</td></tr>').join('');
+let dates=[...new Set(ds.map(d=>d.date))].sort(), series={};
+for(let p of ['day','night'])series[p]=dates.map(date=>{let a=sum(ds.filter(d=>d.date===date&&d.period===p));return a.orders?a.contribution/a.orders:null});
+let all=Object.values(series).flat().filter(v=>v!==null), lo=Math.min(0,...all), hi=Math.max(0,...all);if(hi===lo)hi=lo+1;
+let W=520,H=235,L=48,R=12,T=14,B=32, x=i=>L+i*(W-L-R)/Math.max(1,dates.length-1),y=v=>T+(hi-v)*(H-T-B)/(hi-lo);
+let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Daily contribution trend">';
+for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4, yy=y(v);svg+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="#dce4ed"/><text x="'+(L-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#526579">'+fmt(v,0)+'</text>'}
+for(let p of ['day','night']){let pts=series[p].map((v,i)=>v===null?'':x(i)+','+y(v)).filter(Boolean);svg+='<polyline fill="none" stroke="'+(p==='day'?'#087a68':'#c3545c')+'" stroke-width="2.3" points="'+pts.join(' ')+'"/>'}
+if(dates.length)for(let i of [...new Set([0,Math.floor((dates.length-1)/2),dates.length-1])])svg+='<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="'+(i===0?'start':i===dates.length-1?'end':'middle')+'" font-size="11" fill="#526579">'+dates[i].slice(5)+'</text>';
+$('trend').innerHTML=svg+'</svg>';renderScenario();
+}
+function renderScenario(){
+let ds=data.filter(d=>d.period==='night'&&(!$('city').value||d.city===$('city').value)&&d.date>=$('start').value&&d.date<=$('end').value);
+let n=ds.reduce((a,d)=>a+d.orders,0), fixed=ds.reduce((a,d)=>a+d.store_cost,0);
+let variable=n?ds.reduce((a,d)=>a+d.revenue-d.rider-d.packaging,0)/n:0;
+let v=Number($('volume').value),s=Number($('saving').value),u=Number($('uplift').value);
+$('volumeLabel').textContent=v+'%';$('savingLabel').textContent=s+'%';$('upliftLabel').textContent=money(u);
+let cm=variable+u-fixed*(1-s/100)/(n*(1+v/100));
+$('scenario').textContent=n?'Scenario CM / order  '+money(cm):'No night orders';
+$('scenario').className='value '+(cm<0?'negative':'positive');
+}
+['volume','saving','uplift'].forEach(id=>$(id).addEventListener('input',renderScenario));
+let e=experiment, g=e.groups;
+$('experimentCards').innerHTML=[['Free orders / user',g.free_delivery.mean.toFixed(4)],['Control orders / user',g.control.mean.toFixed(4)],['Relative lift',pct(e.lift_pct)]].map(([k,v])=>'<div class="card"><small>'+k+'</small><div class="value">'+v+'</div></div>').join('');
+$('experimentDetail').textContent='95% lift interval '+pct(e.lift_ci95_pct[0])+' to '+pct(e.lift_ci95_pct[1])+'. Night variable contribution per assigned user changed by '+money(effects.night.difference)+' (95% interval '+money(effects.night.ci95[0])+' to '+money(effects.night.ci95[1])+'). Shared fixed store costs and any extra refund adjustment are excluded.';
+['city','period','start','end'].forEach(id=>$(id).addEventListener('change',render));
+$('reset').onclick=()=>{$('city').value='';$('period').value='';$('start').value='2026-09-28';$('end').value='2026-11-22';$('volume').value=0;$('saving').value=0;$('uplift').value=0;render()};render();
+</script></body></html>

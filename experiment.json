@@ -1,0 +1,35 @@
+{
+  "groups": {
+    "control": {
+      "experiment_group": "control",
+      "users": 20902,
+      "orders": 13589,
+      "sum_squares": 53257,
+      "mean": 0.6501291742416994,
+      "variance": 2.1253717358609423
+    },
+    "free_delivery": {
+      "experiment_group": "free_delivery",
+      "users": 21098,
+      "orders": 15754,
+      "sum_squares": 68132,
+      "mean": 0.74670584889563,
+      "variance": 2.6718678511872898
+    }
+  },
+  "lift_pct": 14.854997818945147,
+  "lift_ci95_pct": [
+    10.088280518827641,
+    19.8281094210915
+  ],
+  "bootstrap_ci95_pct": [
+    10.15904519544151,
+    19.738565868273685
+  ],
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261222,
+  "srm_chi2": 0.9146666666666666,
+  "srm_p": 0.33887923920749075,
+  "method": "Log ratio delta method using user-level sample variances; percentile bootstrap resamples users within each arm.",
+  "srm_method": "Pearson chi-square, 1 df, against the stated 50:50 allocation."
+}

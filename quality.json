@@ -1,0 +1,62 @@
+[
+  {
+    "check_name": "Raw rows",
+    "value": 340249
+  },
+  {
+    "check_name": "Distinct order IDs",
+    "value": 336547
+  },
+  {
+    "check_name": "Duplicate rows removed",
+    "value": 3702
+  },
+  {
+    "check_name": "UTC-stamped raw rows",
+    "value": 102224
+  },
+  {
+    "check_name": "Raw test rows",
+    "value": 917
+  },
+  {
+    "check_name": "Canonical test rows",
+    "value": 900
+  },
+  {
+    "check_name": "Canonical cancelled rows",
+    "value": 8691
+  },
+  {
+    "check_name": "Clean delivered orders",
+    "value": 316981
+  },
+  {
+    "check_name": "Linked clean orders with refunds",
+    "value": 10005
+  },
+  {
+    "check_name": "Unlinked refunds",
+    "value": 0
+  },
+  {
+    "check_name": "Duplicate timestamp conflicts after IST conversion",
+    "value": 0
+  },
+  {
+    "check_name": "Duplicate financial conflicts",
+    "value": 0
+  },
+  {
+    "check_name": "Enabled store-nights",
+    "value": 896
+  },
+  {
+    "check_name": "Enabled store-nights without orders",
+    "value": 0
+  },
+  {
+    "check_name": "Unassigned night orders",
+    "value": 0
+  }
+]

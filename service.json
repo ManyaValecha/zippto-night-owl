@@ -1,0 +1,18 @@
+[
+  {
+    "period": "day",
+    "orders": 144383,
+    "promised_minutes": 10.0,
+    "delivered_minutes": 9.121946489545168,
+    "on_time_pct": 66.58401612378188,
+    "within_10_pct": 66.58401612378188
+  },
+  {
+    "period": "night",
+    "orders": 29343,
+    "promised_minutes": 15.0,
+    "delivered_minutes": 12.51439866407661,
+    "on_time_pct": 80.31216985311659,
+    "within_10_pct": 28.35088436765157
+  }
+]

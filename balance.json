@@ -1,0 +1,42 @@
+[
+  {
+    "city": "Bengaluru",
+    "experiment_group": "control",
+    "assigned_users": 7119
+  },
+  {
+    "city": "Bengaluru",
+    "experiment_group": "free_delivery",
+    "assigned_users": 7255
+  },
+  {
+    "city": "Gurugram",
+    "experiment_group": "control",
+    "assigned_users": 3798
+  },
+  {
+    "city": "Gurugram",
+    "experiment_group": "free_delivery",
+    "assigned_users": 3729
+  },
+  {
+    "city": "Hyderabad",
+    "experiment_group": "control",
+    "assigned_users": 3731
+  },
+  {
+    "city": "Hyderabad",
+    "experiment_group": "free_delivery",
+    "assigned_users": 3727
+  },
+  {
+    "city": "Mumbai",
+    "experiment_group": "control",
+    "assigned_users": 6254
+  },
+  {
+    "city": "Mumbai",
+    "experiment_group": "free_delivery",
+    "assigned_users": 6387
+  }
+]
