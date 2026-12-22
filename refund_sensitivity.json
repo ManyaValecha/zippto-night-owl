@@ -1,0 +1,20 @@
+[
+  {
+    "period": "day",
+    "orders": 144383,
+    "refunded_gmv": 1503782.75,
+    "margin_rate": 0.22,
+    "baseline_cm": 97.17427785265578,
+    "margin_haircut_cm": 94.88292634312903,
+    "full_refund_cash_cm": 86.75904371844331
+  },
+  {
+    "period": "night",
+    "orders": 29343,
+    "refunded_gmv": 378998.28,
+    "margin_rate": 0.22,
+    "baseline_cm": -21.521774515216574,
+    "margin_haircut_cm": -24.363325195106157,
+    "full_refund_cash_cm": -34.43791396926013
+  }
+]

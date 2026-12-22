@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "checks": [
+    "Q01",
+    "Q02 cities",
+    "Q02 Bengaluru",
+    "Q02 Mumbai",
+    "Q02 Gurugram",
+    "Q02 Hyderabad",
+    "Q03",
+    "Q04 day",
+    "Q04 night",
+    "Q05 day",
+    "Q05 night",
+    "Q06 day",
+    "Q06 night",
+    "Q09 day",
+    "Q09 night",
+    "Q07 city",
+    "Q07 margin",
+    "Q08",
+    "Q10",
+    "Q11",
+    "Q12 users control",
+    "Q12 orders control",
+    "Q12 rate control",
+    "Q12 lift control",
+    "Q12 users free_delivery",
+    "Q12 orders free_delivery",
+    "Q12 rate free_delivery",
+    "Q12 lift free_delivery"
+  ],
+  "answers": {
+    "Q01": 316981,
+    "Q02": [
+      [
+        "Bengaluru",
+        32123771.74
+      ],
+      [
+        "Mumbai",
+        29164027.49
+      ],
+      [
+        "Gurugram",
+        17017372.66
+      ],
+      [
+        "Hyderabad",
+        16815852.52
+      ]
+    ],
+    "Q03": 16.890390615106547,
+    "Q04": {
+      "day": 575.3007707278558,
+      "night": 475.07597246361996
+    },
+    "Q05": {
+      "day": 66.58401612378188,
+      "night": 80.31216985311659
+    },
+    "Q06": {
+      "day": 97.17427785265578,
+      "night": -21.521774515216578
+    },
+    "Q07": [
+      "Hyderabad",
+      -52.14308919185932
+    ],
+    "Q08": 85.71587867975022,
+    "Q09": {
+      "day": 1.8103980846462955,
+      "night": 2.718752410706824
+    },
+    "Q10": 3702,
+    "Q11": 102224,
+    "Q12": {
+      "users": {
+        "control": 20902,
+        "free_delivery": 21098
+      },
+      "orders": {
+        "control": 13589,
+        "free_delivery": 15754
+      },
+      "rates": {
+        "control": 0.6501291742416994,
+        "free_delivery": 0.74670584889563
+      },
+      "lift": 14.85499781894515
+    }
+  }
+}

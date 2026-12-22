@@ -18,6 +18,7 @@ def percentile(xs,p):
 
 def export(con):
     save('quality.json',query(con,'quality_audit.sql'))
+    save('refund_sensitivity.json',query(con,'refund_sensitivity.sql'))
     save('city_normalization.json',query(con,'city_normalization.sql'))
     save('economics.json',query(con,'city_economics.sql'))
     balance=query(con,'assignment_balance.sql')

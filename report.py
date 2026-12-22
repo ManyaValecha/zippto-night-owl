@@ -67,6 +67,7 @@ night_n=sum(x['orders'] for x in night)
 variable=sum(x['revenue']-x['rider']-x['packaging'] for x in night)/night_n
 fixed=sum(x['store_cost'] for x in night)
 night_effect=effects['night']
+refund_scenarios={x['period']:x for x in json.loads((root/'refund_sensitivity.json').read_text())}
 lo,hi=exp['lift_ci95_pct']
 story += [P('DECISION BRIEF / FINANCE','TagX'),P('Free delivery lifts night orders, but contribution falls','HeroX'),
  P('CFO memo  |  28 September to 22 November 2026  |  IST','TagX'),
@@ -75,7 +76,7 @@ story += [P('DECISION BRIEF / FINANCE','TagX'),P('Free delivery lifts night orde
  P(f'<b>Cost bridge.</b> Night variable contribution is INR {variable:.2f} per order before INR {fixed/night_n:.2f} of fixed store cost. At unchanged variable contribution and fixed cost, break-even needs about {fixed/variable:,.0f} night orders, roughly 44% above actual volume.'),
  P(f'<b>Experiment.</b> Free delivery raised night orders per assigned user by {exp["lift_pct"]:.2f}% (95% interval {lo:.2f}% to {hi:.2f}%). Night variable contribution per assigned user fell INR {-night_effect["difference"]:.2f}, with a 95% interval of INR {night_effect["ci95"][0]:.2f} to {night_effect["ci95"][1]:.2f} for free minus control.'),
  P('<b>Service.</b> Night on-time delivery was 80.31% versus 66.58% by day. Promises were 15 and 10 minutes respectively. Actual delivery averaged 12.51 and 9.12 minutes. Night refunds were 2.72% of GMV versus 1.81% by day.'),
- P('<b>Next decision.</b> Track contribution per assigned user, order frequency, refunds and delivery time. Review city-level results with uncertainty before scaling.'),
+ P('<b>Decision gate.</b> Run a pre-powered pilot for at least four weeks. Scale only if the 95% lower bound for incremental contribution per assigned user, after incremental fixed costs, exceeds INR 0. Keep on-time decline within 2 percentage points and refund-rate increase within 0.5 points. Test pricing and staffing separately.'),
  P('<b>Limits.</b> Variable contribution follows the cost-sheet revenue formula and excludes shared fixed store costs and any additional refund adjustment in the experiment comparison. Break-even assumes unchanged order mix and costs.','SmallX'),PageBreak()]
 for start,end in [(0,6),(6,12)]:
  story += [P('RESULTS / ANSWER TABLE','TagX'),P(f'Questions {start+1:02}–{end:02}','HeroX'),
@@ -109,6 +110,8 @@ t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e7f3ef')),
 story += [t,P('Experiment robustness','HeadX'),
  P(f'The user-level bootstrap gives a 95% lift interval of {exp["bootstrap_ci95_pct"][0]:.2f}% to {exp["bootstrap_ci95_pct"][1]:.2f}% from {exp["bootstrap_replicates"]:,} resamples. The 50:50 sample-ratio check gives p = {exp["srm_p"]:.3f}. This check cannot prove randomization was flawless.'),
  P(f'Across all launch orders, variable contribution per assigned user was INR {effects["all"]["free_mean"]:.2f} for free delivery and INR {effects["all"]["control_mean"]:.2f} for control. The difference was INR {effects["all"]["difference"]:.2f} with an approximate 95% interval of INR {effects["all"]["ci95"][0]:.2f} to {effects["all"]["ci95"][1]:.2f}. Shared store costs and any additional refund adjustment are excluded.'),
+ P('Refund sensitivity','HeadX'),
+ P(f'Night CM is INR {refund_scenarios["night"]["baseline_cm"]:.2f} per order under the cost sheet. Deducting 22% of refunded GMV gives INR {refund_scenarios["night"]["margin_haircut_cm"]:.2f}. Deducting the full refund cash gives INR {refund_scenarios["night"]["full_refund_cash_cm"]:.2f}. These scenarios assume no additional fee reversal or recovery.','SmallX'),
  P('Service comparison','HeadX'),
  P('Only 28.35% of night orders arrived within 10 minutes, compared with 66.58% of day orders. Different promises explain why the on-time percentages alone cannot establish faster night delivery.'),
  P('Supplementary SQL and methods are in the project archive. City experiment intervals are exploratory and have no multiple-comparison adjustment.','SmallX'),PageBreak()]

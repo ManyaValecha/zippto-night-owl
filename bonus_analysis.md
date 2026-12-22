@@ -73,3 +73,11 @@ See [audit SQL](sql/quality_audit.sql) and [audit output](quality.json).
 | Hyderabad | 3,727 | 3,731 |
 
 These counts are descriptive checks of the observed assignment. They cannot establish balance on unmeasured characteristics. See [assignment balance SQL](sql/assignment_balance.sql).
+
+## 8. Refund sensitivity and pilot decision
+
+The cost sheet specifies revenue as 22% of discounted GMV plus delivery fees. Q06 follows that formula. If the 22% margin on refunded GMV is lost, night CM becomes INR -24.36 per order and day CM becomes INR 94.88. If the full refund is treated as an additional cash outflow, night CM becomes INR -34.44 and day CM becomes INR 86.76. These scenarios assume no additional fee reversal or recovery. Actual accounting treatment needs confirmation.
+
+The proposed pilot runs for at least four weeks and uses a sample size set by a power calculation. Scale only if the lower 95% confidence bound for incremental contribution per assigned user, after incremental fixed costs, is above zero. Keep the on-time decline within 2 percentage points and the refund-rate increase within 0.5 points. Test pricing and staffing separately. These are proposed decision thresholds.
+
+See [refund sensitivity SQL](sql/refund_sensitivity.sql) and [scenario output](refund_sensitivity.json).

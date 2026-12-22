@@ -25,6 +25,10 @@ No language model runs in the dashboard or computes the metrics. SQLite and Pyth
 4. Rounding the lift before formatting could change the last displayed decimal. The query now retains six decimal places before the report displays two.
 5. On-time percentages initially looked comparable across periods. The service audit showed different promises, so the report now includes actual delivery minutes and a common 10-minute threshold.
 
+## Additional verification
+
+A separate Python CSV and Decimal implementation independently reproduced all 12 SQL answers. Synthetic tests cover time boundaries, duplicate refunds, zero-order store-nights and zero-order assigned users. The report now includes a proposed pilot decision gate and two explicitly hypothetical refund treatments.
+
 ## Limits and judgment
 
 - The cost sheet specifies revenue as 22% of discounted GMV plus delivery fees. No extra refund adjustment is applied to that formula. This assumption is disclosed.

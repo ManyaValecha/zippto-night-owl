@@ -9,6 +9,8 @@ A reproducible SQLite analysis and Streamlit dashboard for the India AI Open Zip
 - [Streamlit dashboard](app.py)
 - [Offline interactive dashboard](dashboard.html)
 - [Bonus analyses](bonus_analysis.md)
+- [Independent reconciliation](reconciliation.json)
+- [Regression tests](tests/)
 - [AI assistance and verification](ai_judgment.md)
 - [Walkthrough notes](walkthrough.md)
 - [18-minute mock walkthrough](mock_walkthrough.md)
@@ -46,8 +48,19 @@ To regenerate the PDF and answer table, install `requirements-report.txt` and ru
 | `sql/quality_audit.sql` | Cleaning and integrity checks |
 | `sql/service_mix.sql` | Delivery promise comparison |
 | `sql/city_economics.sql` | City cost bridge |
+| `sql/refund_sensitivity.sql` | Illustrative refund treatment scenarios |
+| `reconcile.py` | Independent CSV and Decimal calculation |
 
 Run `python3 verify.py analysis.sqlite` after building.
+
+Run the synthetic boundary tests and the independent CSV calculation with the commands below.
+
+```bash
+PYTHONPATH=. python3 -m unittest discover -s tests -v
+python3 reconcile.py /path/to/1797833337810-zippto_night_owl_v1.1.zip --output reconciliation.json
+```
+
+The independent calculation uses Decimal arithmetic and reads the ZIP directly. It compares all 12 answers with the SQL outputs. The automated tests also cover IST boundaries, duplicate refunds, empty store-nights and assigned users with zero orders. GitHub Actions runs the synthetic and snapshot checks on each push.
 
 ## Definitions
 

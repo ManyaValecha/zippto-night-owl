@@ -1,0 +1,13 @@
+name: Analysis checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run model and snapshot tests
+        run: PYTHONPATH=. python3 -m unittest discover -s tests -v

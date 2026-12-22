@@ -72,6 +72,17 @@ with econ:
         st.dataframe(bridge.rename(columns={"revenue":"Revenue / order","rider":"Rider / order",
             "packaging":"Packaging / order","store_cost":"Store / order",
             "contribution":"CM / order"}).round(2),use_container_width=True)
+        st.subheader("Refund sensitivity")
+        rate=load("refund_sensitivity.json")[0]["margin_rate"]
+        sensitivity=d.groupby("period")[["orders","contribution","refunds"]].sum()
+        denom=sensitivity.orders.replace(0,float("nan"))
+        sensitivity["Cost-sheet CM / order"]=sensitivity.contribution/denom
+        sensitivity["Margin haircut / order"]=(sensitivity.contribution-rate*sensitivity.refunds)/denom
+        sensitivity["Full refund cash / order"]=(sensitivity.contribution-sensitivity.refunds)/denom
+        st.dataframe(sensitivity[["Cost-sheet CM / order","Margin haircut / order",
+                                 "Full refund cash / order"]].round(2),use_container_width=True)
+        st.caption("Illustrative alternatives deduct either 22% of refunded GMV or the full refund cash. "
+                   "They assume no additional fee reversal or recovery. Q06 retains the cost-sheet formula.")
     night=base[base.period=="night"]
     n=night.orders.sum()
     if n>0:

@@ -7,6 +7,14 @@ import re
 ROOT = Path(__file__).resolve().parent
 IST = timezone(timedelta(hours=5, minutes=30))
 
+def normalize_timestamp(value):
+    """Return an IST-naive ISO timestamp and whether the input explicitly used UTC."""
+    dt = datetime.fromisoformat(value.replace('Z', '+00:00'))
+    utc = int(dt.tzinfo is not None and dt.utcoffset() == timedelta(0))
+    if dt.tzinfo is not None:
+        dt = dt.astimezone(IST).replace(tzinfo=None)
+    return dt.isoformat(sep=' '), utc
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('zip', help='Path to original dataset ZIP')
@@ -34,15 +42,12 @@ def main():
         def raw():
             for i, r in enumerate(rows('orders.csv'), 1):
                 ts = r['created_at']
-                dt = datetime.fromisoformat(ts.replace('Z', '+00:00'))
-                utc = int(dt.tzinfo is not None and dt.utcoffset() == timedelta(0))
-                if dt.tzinfo is not None:
-                    dt = dt.astimezone(IST).replace(tzinfo=None)
+                placed_ist, utc = normalize_timestamp(ts)
                 yield (i,r['order_id'],r['customer_id'],r['store_id'],r['rider_id'],
                        r['city'],ts,r['source_system'],r['status'],float(r['gmv']),
                        float(r['discount']),float(r['delivery_fee']),float(r['promised_minutes']),
                        float(r['delivered_minutes']) if r['delivered_minutes'] else None,
-                       int(r['is_test'].lower()=='true'),dt.isoformat(sep=' '),utc)
+                       int(r['is_test'].lower()=='true'),placed_ist,utc)
         con.executemany('INSERT INTO raw_orders VALUES ('+','.join(['?']*17)+')', raw())
         con.executemany('INSERT INTO stores VALUES (?,?,?)',
             ((r['store_id'],r['city'],int(r['night_enabled'].lower()=='true')) for r in rows('stores.csv')))
